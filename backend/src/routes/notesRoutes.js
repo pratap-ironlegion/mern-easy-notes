@@ -1,0 +1,19 @@
+import express from "express";
+
+import {createNote, deleteNote, getAllNotes, updateNote, getAllNoteById} from "../controllers/notesController.js";
+
+
+const router = express.Router();
+
+// various routes
+router.get("/", getAllNotes);
+
+router.get("/:id", getAllNoteById);
+
+router.post("/", createNote);
+
+router.put("/:id", updateNote);
+
+router.delete("/:id", deleteNote);
+
+export default router;
